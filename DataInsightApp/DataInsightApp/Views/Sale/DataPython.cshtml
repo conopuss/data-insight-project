@@ -1,0 +1,247 @@
+﻿@model DataInsightApp.ViewModel.SalesDataViewModel
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .dashboard-container {
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+    .chart img {
+        max-height: 220px;
+        width: 100%;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    .table-container {
+        max-height: 180px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    th {
+        position: sticky;
+        top: 0;
+        background-color: #343a40;
+        color: white;
+        padding: 6px;
+    }
+
+    td {
+        padding: 6px;
+        border-bottom: 1px solid #eee;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+</style>
+
+<div class="dashboard-container">
+
+    <h2>📊 Sales Dashboard</h2>
+
+    <div class="grid">
+
+        <!-- City KPI -->
+        <div class="card">
+            <h3>City KPI</h3>
+            <div class="chart">
+                <img src="data:image/png;base64,@Model.City_Chart" />
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>City</th>
+                            <th>Customers</th>
+                            <th>Total</th>
+                            <th>Avg</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.CityKpi)
+                        {
+                            <tr>
+                                <td>@item.City</td>
+                                <td>@item.Customers</td>
+                                <td>@item.TotalRevenue</td>
+                                <td>@item.AvgRevenue</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Customer KPI -->
+        <div class="card">
+            <h3>Customer KPI</h3>
+            <div class="chart">
+                <img src="data:image/png;base64,@Model.Cust_Chart" />
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.CustomerKpi)
+                        {
+                            <tr>
+                                <td>@item.CustomerID</td>
+                                <td>@item.TotalRevenue</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Outliers -->
+        <div class="card full-width">
+            <h3>Outliers</h3>
+            <div class="chart">
+                <img src="data:image/png;base64,@Model.Outlier_Boxplot" />
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>City</th>
+                            <th>Date</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Outliers)
+                        {
+                            <tr>
+                                <td>@item.CustomerID</td>
+                                <td>@item.City</td>
+                                <td>@item.Date</td>
+                                <td>@item.Revenue</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Market Share -->
+        <div class="card">
+            <h3>Market Share</h3>
+            <div class="chart">
+                <img src="data:image/png;base64,@Model.Share_Pie" />
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>City</th>
+                            <th>Revenue</th>
+                            <th>%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Share)
+                        {
+                            <tr>
+                                <td>@item.City</td>
+                                <td>@item.Revenue</td>
+                                <td>@item.Percentage</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Trend -->
+        <div class="card">
+            <h3>Spike & Drop</h3>
+            <div class="chart">
+                <img src="data:image/png;base64,@Model.Revenue_scatter" />
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Revenue</th>
+                            <th>Prev</th>
+                            <th>Alert</th>
+                            <th>Spike</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Trend)
+                        {
+                            <tr>
+                                <td>@item.CustomerID</td>
+                                <td>@item.Revenue</td>
+                                <td>@item.Previous</td>
+                                <td>@item.Alert</td>
+                                <td>@item.Spike</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    <div class="card full-width">
+        <h3>🤖 AI Analysis</h3>
+
+        <div>
+            @if (string.IsNullOrEmpty(Model.AIComment))
+            {
+                <p style="color:gray;">Summary requires OpenAI API key.</p>
+            }
+            else
+            {
+                <p style="white-space: pre-line;">@Model.AIComment</p>
+            }
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-primary mb-3">Back to main page</a>
+</div>

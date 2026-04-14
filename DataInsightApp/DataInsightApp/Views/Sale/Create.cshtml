@@ -1,0 +1,30 @@
+﻿@using DataInsightApp.DTOs;
+@model SalesRecordDto
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>CustomerID</label>
+        <input asp-for="CustomerID" />
+        <span asp-validation-for="CustomerID"></span>
+    </div>
+
+    <div>
+        <label>City</label>
+        <input asp-for="City" />
+        <span asp-validation-for="City"></span>
+    </div>
+
+    <div>
+        <label>Date</label>
+        <input asp-for="Date" type="date" />
+        <span asp-validation-for="Date"></span>
+    </div>
+
+    <div>
+        <label>Revenue</label>
+        <input asp-for="Revenue" />
+        <span asp-validation-for="Revenue"></span>
+    </div>
+
+    <button type="submit">Save</button>
+</form>
