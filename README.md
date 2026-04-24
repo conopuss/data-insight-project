@@ -1,5 +1,15 @@
 # Data Insight App
 
+## Key Focus
+
+This project demonstrates backend engineering concepts independent of programming language:
+
+- API design and data flow
+- System integration (.NET + Python)
+- Data processing and analytics
+- Scalable architecture thinking
+
+Although implemented in C# (.NET) and Python, the same architectural concepts apply to backend systems built in Java or other ecosystems.
 ## Overview
 
 This project is a data analysis and visualization system built with a hybrid architecture:
